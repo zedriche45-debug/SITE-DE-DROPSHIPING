@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Votre commande a été expédiée</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .header img {
+            max-width: 150px;
+            height: auto;
+        }
+        .content {
+            padding: 20px 0;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .button:hover {
+            background-color: #45a049;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px 0;
+            color: #777;
+            font-size: 12px;
+            border-top: 1px solid #eee;
+        }
+        .tracking-info {
+            background-color: #f0f8ff;
+            border: 1px solid #b3e0ff;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .tracking-number {
+            font-weight: bold;
+            font-size: 18px;
+            color: #0066cc;
+            margin: 10px 0;
+        }
+        .shipping-address {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        @media only screen and (max-width: 600px) {
+            .container {
+                width: 100%;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>{{appName}}</h1>
+        </div>
+        <div class="content">
+            <h2>Votre commande a été expédiée !</h2>
+            <p>Bonjour {{firstName}},</p>
+            <p>Bonne nouvelle ! Votre commande <strong>#{{orderNumber}}</strong> du {{orderDate}} a été expédiée et est en route vers vous.</p>
+            
+            {{#if trackingInfo}}
+            <div class="tracking-info">
+                <h3>Informations de suivi</h3>
+                <p class="tracking-number">Numéro de suivi: {{trackingInfo.trackingNumber}}</p>
+                <p>Transporteur: {{trackingInfo.carrier}}</p>
+                
+                {{#if trackingInfo.trackingUrl}}
+                <div style="text-align: center;">
+                    <a href="{{trackingInfo.trackingUrl}}" class="button">Suivre mon colis</a>
+                </div>
+                {{/if}}
+                
+                {{#if trackingInfo.estimatedDelivery}}
+                <p>Date de livraison estimée: {{trackingInfo.estimatedDelivery}}</p>
+                {{/if}}
+            </div>
+            {{/if}}
+            
+            <div class="shipping-address">
+                <h3>Adresse de livraison</h3>
+                <p>
+                    {{shippingAddress.firstName}} {{shippingAddress.lastName}}<br>
+                    {{shippingAddress.address1}}<br>
+                    {{#if shippingAddress.address2}}{{shippingAddress.address2}}<br>{{/if}}
+                    {{shippingAddress.postalCode}} {{shippingAddress.city}}<br>
+                    {{shippingAddress.country}}
+                </p>
+            </div>
+            
+            <p>Vous pouvez suivre l'état de votre commande à tout moment en vous connectant à votre compte :</p>
+            
+            <div style="text-align: center;">
+                <a href="{{orderUrl}}" class="button">Voir ma commande</a>
+            </div>
+            
+            <p>Si vous avez des questions concernant votre commande, n'hésitez pas à nous contacter.</p>
+            
+            <p>Cordialement,</p>
+            <p>L'équipe {{appName}}</p>
+        </div>
+        <div class="footer">
+            <p>Cet email a été envoyé à {{email}}.</p>
+            <p>&copy; {{year}} {{domain}}. Tous droits réservés.</p>
+            <p>
+                <a href="{{appUrl}}/privacy-policy">Politique de confidentialité</a> | 
+                <a href="{{appUrl}}/terms">Conditions d'utilisation</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

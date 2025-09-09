@@ -1,0 +1,99 @@
+.finance-dashboard {
+  padding-bottom: 3rem;
+}
+
+.dashboard-tabs {
+  margin-bottom: 2rem;
+}
+
+.balance-card {
+  background: linear-gradient(135deg, #4a6cf7 0%, #2c3e8f 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(74, 108, 247, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.balance-card:hover {
+  transform: translateY(-5px);
+}
+
+.balance-amount {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 1rem 0;
+}
+
+.transaction-history .table th {
+  font-weight: 600;
+  color: #555;
+}
+
+.transaction-history .table td {
+  vertical-align: middle;
+}
+
+.withdrawal-form .form-label {
+  font-weight: 500;
+}
+
+.analytics-chart {
+  position: relative;
+  margin: auto;
+  height: 300px;
+}
+
+/* Status badges styling */
+.badge {
+  padding: 0.5em 0.8em;
+  font-weight: 500;
+  border-radius: 30px;
+}
+
+/* Card styling */
+.card {
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  margin-bottom: 1.5rem;
+  border: none;
+}
+
+.card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #eaeaea;
+  font-weight: 600;
+  padding: 1rem 1.25rem;
+}
+
+/* Button styling */
+.btn-primary {
+  background-color: #4a6cf7;
+  border-color: #4a6cf7;
+}
+
+.btn-primary:hover {
+  background-color: #3a5bd9;
+  border-color: #3a5bd9;
+}
+
+.btn-outline-primary {
+  color: #4a6cf7;
+  border-color: #4a6cf7;
+}
+
+.btn-outline-primary:hover {
+  background-color: #4a6cf7;
+  border-color: #4a6cf7;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .balance-amount {
+    font-size: 2rem;
+  }
+  
+  .dashboard-tabs .btn {
+    margin-bottom: 0.5rem;
+  }
+}

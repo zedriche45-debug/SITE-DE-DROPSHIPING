@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vérification de votre adresse email</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .header img {
+            max-width: 150px;
+            height: auto;
+        }
+        .content {
+            padding: 20px 0;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .button:hover {
+            background-color: #45a049;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px 0;
+            color: #777;
+            font-size: 12px;
+            border-top: 1px solid #eee;
+        }
+        .info {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        @media only screen and (max-width: 600px) {
+            .container {
+                width: 100%;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>{{appName}}</h1>
+        </div>
+        <div class="content">
+            <h2>Vérification de votre adresse email</h2>
+            <p>Bonjour {{firstName}},</p>
+            <p>Merci de vous être inscrit sur {{appName}}. Pour activer votre compte et commencer à utiliser notre plateforme, veuillez vérifier votre adresse email en cliquant sur le bouton ci-dessous :</p>
+            
+            <div style="text-align: center;">
+                <a href="{{verificationUrl}}" class="button">Vérifier mon email</a>
+            </div>
+            
+            <p>Si le bouton ne fonctionne pas, vous pouvez également copier et coller le lien suivant dans votre navigateur :</p>
+            <p style="word-break: break-all;"><a href="{{verificationUrl}}">{{verificationUrl}}</a></p>
+            
+            <div class="info">
+                <p><strong>Note :</strong> Ce lien de vérification expirera dans 24 heures. Si vous n'avez pas créé de compte sur {{appName}}, veuillez ignorer cet email.</p>
+            </div>
+            
+            <p>Cordialement,</p>
+            <p>L'équipe {{appName}}</p>
+        </div>
+        <div class="footer">
+            <p>Cet email a été envoyé à {{email}}.</p>
+            <p>&copy; {{year}} {{domain}}. Tous droits réservés.</p>
+            <p>
+                <a href="{{appUrl}}/privacy-policy">Politique de confidentialité</a> | 
+                <a href="{{appUrl}}/terms">Conditions d'utilisation</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

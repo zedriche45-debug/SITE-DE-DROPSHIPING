@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retrait traité - {{appName}}</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+        .header {
+            background-color: #4a6cf7;
+            color: #ffffff;
+            padding: 24px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+        }
+        .content {
+            padding: 32px 24px;
+        }
+        .footer {
+            background-color: #f5f5f5;
+            padding: 16px 24px;
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #4a6cf7;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-top: 16px;
+        }
+        .details-box {
+            background-color: #f5f7ff;
+            border-radius: 6px;
+            padding: 16px;
+            margin: 24px 0;
+            border-left: 4px solid #4a6cf7;
+        }
+        .details-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            border-bottom: 1px solid #eaeaea;
+            padding-bottom: 8px;
+        }
+        .details-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .details-label {
+            font-weight: 600;
+            color: #555;
+        }
+        .details-value {
+            color: #333;
+        }
+        .amount {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2e7d32;
+            text-align: center;
+            margin: 24px 0;
+        }
+        @media only screen and (max-width: 600px) {
+            .container {
+                width: 100%;
+                border-radius: 0;
+            }
+            .content {
+                padding: 24px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>{{appName}}</h1>
+        </div>
+        <div class="content">
+            <h2>Bonjour {{firstName}},</h2>
+            <p>Nous vous informons que votre demande de retrait a été traitée avec succès.</p>
+            
+            <div class="amount">
+                {{amount}} {{currency}}
+            </div>
+            
+            <div class="details-box">
+                <div class="details-row">
+                    <span class="details-label">Méthode de paiement:</span>
+                    <span class="details-value">{{paymentMethod}}</span>
+                </div>
+                <div class="details-row">
+                    <span class="details-label">Référence:</span>
+                    <span class="details-value">{{reference}}</span>
+                </div>
+                <div class="details-row">
+                    <span class="details-label">Date de traitement:</span>
+                    <span class="details-value">{{processedDate}}</span>
+                </div>
+                <div class="details-row">
+                    <span class="details-label">Statut:</span>
+                    <span class="details-value">Complété</span>
+                </div>
+            </div>
+            
+            <p>Selon votre méthode de paiement, il peut y avoir un délai avant que les fonds n'apparaissent sur votre compte. Si vous avez des questions concernant ce retrait, n'hésitez pas à contacter notre équipe de support.</p>
+            
+            <a href="{{dashboardUrl}}" class="btn">Voir mon tableau de bord</a>
+            
+            <p>Merci de votre confiance,<br>L'équipe {{appName}}</p>
+        </div>
+        <div class="footer">
+            <p>&copy; {{currentYear}} {{appName}}. Tous droits réservés.</p>
+            <p>Si vous avez des questions, contactez-nous à <a href="mailto:{{supportEmail}}">{{supportEmail}}</a></p>
+        </div>
+    </div>
+</body>
+</html>

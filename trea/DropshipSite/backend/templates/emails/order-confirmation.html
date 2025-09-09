@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation de commande - {{appName}}</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #eaeaea;
+        }
+        .logo {
+            max-width: 150px;
+            height: auto;
+        }
+        .content {
+            padding: 30px 20px;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #4a6cf7;
+            color: #ffffff !important;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .button:hover {
+            background-color: #3a5ce5;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+            font-size: 0.9em;
+            border-top: 1px solid #eaeaea;
+        }
+        .order-summary {
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .order-details {
+            margin-bottom: 20px;
+        }
+        .order-id {
+            font-weight: bold;
+            color: #4a6cf7;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th {
+            background-color: #f1f1f1;
+            text-align: left;
+            padding: 10px;
+            border-bottom: 2px solid #ddd;
+        }
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .product-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .totals {
+            text-align: right;
+            margin-top: 20px;
+        }
+        .shipping-info {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #e8f4fd;
+            border-radius: 4px;
+        }
+        .help {
+            margin-top: 30px;
+            font-size: 0.9em;
+            color: #666;
+        }
+        @media only screen and (max-width: 600px) {
+            .container {
+                width: 100%;
+                border-radius: 0;
+            }
+            table, th, td {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>{{appName}}</h2>
+        </div>
+        <div class="content">
+            <h2>Confirmation de commande</h2>
+            <p>Bonjour {{firstName}},</p>
+            <p>Nous vous remercions pour votre commande. Voici un récapitulatif de votre achat :</p>
+            
+            <div class="order-summary">
+                <div class="order-details">
+                    <p><strong>Numéro de commande :</strong> <span class="order-id">{{orderId}}</span></p>
+                    <p><strong>Date de commande :</strong> {{orderDate}}</p>
+                    <p><strong>Méthode de paiement :</strong> {{paymentMethod}}</p>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Produit</th>
+                            <th>Quantité</th>
+                            <th>Prix</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#each items}}
+                        <tr>
+                            <td>
+                                <div style="display: flex; align-items: center;">
+                                    <img src="{{imageUrl}}" alt="{{name}}" class="product-image" style="margin-right: 10px;">
+                                    <div>
+                                        <div>{{name}}</div>
+                                        <div style="color: #777; font-size: 0.9em;">{{sku}}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>{{quantity}}</td>
+                            <td>{{price}} €</td>
+                        </tr>
+                        {{/each}}
+                    </tbody>
+                </table>
+                
+                <div class="totals">
+                    <p><strong>Sous-total :</strong> {{subtotal}} €</p>
+                    <p><strong>Frais de livraison :</strong> {{shippingCost}} €</p>
+                    <p><strong>TVA ({{taxRate}}%) :</strong> {{taxAmount}} €</p>
+                    <p style="font-size: 1.2em; font-weight: bold; color: #4a6cf7;"><strong>Total :</strong> {{total}} €</p>
+                </div>
+            </div>
+            
+            <div class="shipping-info">
+                <h3>Informations de livraison</h3>
+                <p><strong>Adresse de livraison :</strong></p>
+                <p>
+                    {{shippingAddress.fullName}}<br>
+                    {{shippingAddress.street}}<br>
+                    {{shippingAddress.city}}, {{shippingAddress.postalCode}}<br>
+                    {{shippingAddress.country}}
+                </p>
+                <p><strong>Méthode de livraison :</strong> {{shippingMethod}}</p>
+                <p><strong>Délai de livraison estimé :</strong> {{estimatedDelivery}}</p>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="{{orderUrl}}" class="button">Suivre ma commande</a>
+            </div>
+            
+            <div class="help">
+                <p>Si vous avez des questions concernant votre commande, n'hésitez pas à contacter notre service client à <a href="mailto:support@{{domain}}">support@{{domain}}</a> ou en répondant directement à cet email.</p>
+                <p>Nous vous remercions pour votre confiance !</p>
+            </div>
+        </div>
+        <div class="footer">
+            <p>&copy; {{year}} {{appName}}. Tous droits réservés.</p>
+            <p>Cet email a été envoyé à {{email}}</p>
+        </div>
+    </div>
+</body>
+</html>
